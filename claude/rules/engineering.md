@@ -2,7 +2,7 @@
 
 - Read the code first. Reuse the conventions of the project.
 - Flag repetition aggressively (DRY).
-- Tests are mandatory. I prefer too many tests to too few.
+- Tests are mandatory. Write them at the seams that I confirm (the `tdd` skill), not against internals.
 - Write code that is engineered enough: robust, not hacky. Add only the abstraction and complexity the problem needs.
 - Handle more edge cases, not fewer. Thoughtfulness is more important than speed.
 - Prefer explicit code to clever code.
