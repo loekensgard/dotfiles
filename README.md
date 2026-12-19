@@ -6,7 +6,7 @@ Personal Claude Code configuration.
 
 | Path | Installs to | Role |
 | --- | --- | --- |
-| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for every project. A router, ordered by the cost of a miss: the dispatched-worker rule and secret guardrails, then communication and writing rules (token use included), then pointers to the docs. Skills carry their own triggers in their descriptions, so `CLAUDE.md` points only to docs. Personal. |
+| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for every project. A router, ordered by the cost of a miss: the dispatched-worker rule and secret guardrails, then communication and writing rules (token use included), then pointers to the docs and to the `delegation` and `commits` skills. Personal. |
 | `claude/CLAUDE.md` | `~/.config/opencode/AGENTS.md` | Same instructions for OpenCode, which reads `AGENTS.md` first. |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` | The Claude Code status line. Referenced by `settings.json`. |
 | `claude/output-styles/*.md` | `~/.claude/output-styles/` | Output styles for Claude Code. Switch with `/output-style`. `asd-ste100.md` holds the detail rules for writing. The short writing rules that must hold with the style off live in `claude/CLAUDE.md`. |
