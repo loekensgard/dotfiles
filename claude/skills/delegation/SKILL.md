@@ -1,6 +1,6 @@
 ---
 name: delegation
-description: Delegation policy for Orca workers and subagents. Use before you start a code change, a code review, broad research, or work that splits into independent parts. Use also when you start or supervise Orca workers, hand off work, or choose the model or agent for a task. Covers model tiers, escalation, briefs, and worker results.
+description: Delegation policy for Orca workers and subagents. Use before a code change, a code review, broad research, or work that splits into independent parts. Use also to start or supervise Orca workers, hand off work, or choose the model or agent for a task.
 ---
 
 # Delegation

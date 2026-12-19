@@ -1,28 +1,15 @@
 ---
 name: obsidian-vault
-description: Work in the Obsidian "work" vault at ~/Obsidian/work - write dev logs, ingest Inbox drops, answer questions against the vault, lint, maintain wiki/index/log. Use when the user says "dev log", "write to Obsidian", "ingest", "lint the vault", or asks a question that the vault would answer.
+description: Obsidian "work" vault at ~/Obsidian/work. Use for "dev log", "write to Obsidian", "ingest" (Inbox drops), "lint the vault", wiki/index/log upkeep, or a question that the vault would answer.
 ---
 
 # Obsidian Vault
 
 ## Vault location
 
-`~/Obsidian/work` (only vault registered in Obsidian on this Mac). Git repo. Never push.
+`~/Obsidian/work` (only vault registered in Obsidian on this Mac). Git repo.
 
 **Read `~/Obsidian/work/CLAUDE.md` first.** It is the schema: three layers (inputs you read, `wiki/` you own, `index.md` + `log.md` you maintain), ownership rules, operations (ingest, query, lint), commit conventions. This skill is only the entry point.
-
-## Layout
-
-```
-Inbox/        capture buffer, user-owned
-Meetings/     frozen after the date
-Personal/     user-owned
-Projects/     specs, plans, MOCs (_<Topic> MOC.md), dev logs
-Reference/    tips, snippets, prompts
-wiki/         Claude-maintained synthesis, full-path wikilinks only
-index.md      one line per page, grouped by folder
-log.md        append-only: ## [YYYY-MM-DD] <op> | <title>
-```
 
 ## Dev log ("write dev log")
 
@@ -40,12 +27,7 @@ Event-triggered, one per project. Frozen after the day.
 
 ## Search
 
-```bash
-grep -rl "keyword" ~/Obsidian/work --include="*.md" --exclude-dir=.obsidian
-find ~/Obsidian/work -name "*.md" -not -path "*/.obsidian/*" | grep -i "keyword"
-```
-
-Or use Grep/Glob on the vault path. For a question, start from `index.md`.
+For a question, start from `index.md`.
 
 ## Do not
 

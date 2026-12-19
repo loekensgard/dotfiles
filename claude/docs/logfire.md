@@ -1,7 +1,7 @@
 # Logfire query rules
 
 - Query the project `intility-traces`. My services write their telemetry there. `intility-logs` is a different project; no service of mine writes to it.
-- Call `query_schema_reference` once per session before the first non-trivial query. It holds the schema, the promoted columns and the function rules. This file does not repeat them.
+- Call `query_schema_reference` once per session before the first non-trivial query. It holds the schema, the promoted columns and the function rules.
 - Bound every query to a narrow window: hours, not days. The limit is 14 days.
 - Filter on indexed columns before text columns: `service_name`, `span_name`, `trace_id`, `exception_type`, `http_response_status_code`, `start_timestamp`.
 - .NET log messages store the template, not the rendered text, for example `NITRO request to {Url}`. Match the template with a prefix LIKE, for example `message LIKE 'NITRO request%'`. Read rendered values from attributes or promoted columns.
