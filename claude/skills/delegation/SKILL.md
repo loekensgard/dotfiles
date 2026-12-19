@@ -1,6 +1,6 @@
 ---
 name: delegation
-description: Delegation policy for Orca workers and subagents. Use before a code change, a code review, broad research, or work that splits into independent parts. Use also to start or supervise Orca workers, hand off work, or choose the model or agent for a task.
+description: Use before a code change, a code review, broad research, or work that splits into independent parts. Also use to start or supervise Orca workers, hand off work, or choose a model or agent. Delegation policy, model tiers, escalation, briefs.
 ---
 
 # Delegation
@@ -41,11 +41,5 @@ GLM is free. Claude tokens cost money: Haiku costs the least, then Sonnet, then 
 
 ## Briefs and results
 
-- Point the brief at files, commits, and diffs by path or ref. The worker reads them itself.
-- Put this rule in each brief: "If you are stuck, or must guess the intent, stop. Run `orchestration ask` with a concrete question and your options. Do not work around the problem."
-- Put this rule in each brief for a worker that runs checks: "Report the real exit code of each build and test command. Do not pipe a check into `grep`, `head` or `tail` without `set -o pipefail`. A pipe returns the exit code of its last command and hides a failure."
-- Put this rule in each brief for a worker that pushes: "Run `git push` in the foreground with a long timeout. The pre-push hook runs tests. A background job does not wake you."
-- Ask for a compact result: the outcome, the commands with their exit codes, `file:line` references, and open blockers.
-- Read the `worker_done` report first. Read the transcript or the diff only to close a gap.
-- A brief for a worker that opens a PR must include this check before `gh pr create`: `git log <base>..HEAD` shows only the intended commits. The check finds a rebase-merged base branch or a stale stack.
+- Before you write a brief or read a worker result, read `briefs-and-results.md` in this skill folder. It holds the rules to put in each brief, the PR check, and the result format.
 - Report the worktree id and the terminal handle of each worker when you start it and when you collect its result.

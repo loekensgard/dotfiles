@@ -1,6 +1,6 @@
 ---
 name: commits
-description: Commit procedure. Use before you start work that ends in a commit, and before each commit.
+description: Use before you start work that ends in a commit, and before each commit. Commit rules - git status and git fetch first, Conventional Commits, Co-Authored-By trailers.
 ---
 
 # Commits
