@@ -14,6 +14,7 @@ Personal Claude Code configuration.
 | `claude/docs/*.md` | `~/.claude/docs/` | Reference docs: the review format, the secret procedures, and the Logfire query rules. They do not load every session. An agent reads a doc only when `CLAUDE.md` points it there. |
 | `claude/skills/*` | `~/.claude/skills/` | Personal skills. The name and description load in every session; the body loads on demand. `commits` holds the commit procedure. `delegation` holds the delegation policy for Orca workers. |
 | `tests/install_test.sh` | not installed | Tests for `install.sh`. Run it after a change to the installer. |
+| `permissions/*` | not installed | Permission templates: the secret-file and command rules for Claude Code (`claude.settings.json`), OpenCode (`opencode.json`) and Codex (`codex.rules` for commands, `codex.config.toml` for files). Copy the rules by hand into the permission file of the tool. |
 
 ## Prerequisites
 

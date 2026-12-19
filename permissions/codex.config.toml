@@ -1,0 +1,43 @@
+# Codex file rules. Copy the lines into ~/.codex/config.toml. Restart Codex after a change.
+#
+# "deny" blocks the read and the write of a path for each sandboxed command.
+# Do not set sandbox_mode or [sandbox_workspace_write] together with default_permissions.
+# A key must be an absolute path or glob, a "~/" path, or a ":" token.
+# The command rules are in codex.rules.
+
+default_permissions = "guarded"
+
+[permissions.guarded]
+description = "Workspace access without credential files"
+extends = ":workspace"
+
+[permissions.guarded.filesystem]
+# Environment files
+"/**/.env" = "deny"
+"/**/.env.*" = "deny"
+"/**/*.env" = "deny"
+"/**/*.env.*" = "deny"
+# Keys and key stores
+"/**/*.pem" = "deny"
+"/**/*.key" = "deny"
+"/**/*.pfx" = "deny"
+"/**/*.p12" = "deny"
+"/**/*.jks" = "deny"
+"/**/*.keystore" = "deny"
+"/**/*id_rsa*" = "deny"
+"/**/*id_ed25519*" = "deny"
+# Tool credentials
+"/**/.aws/credentials" = "deny"
+"/**/.npmrc" = "deny"
+"/**/.pnpmrc" = "deny"
+"/**/.yarnrc.yml" = "deny"
+"/**/.pypirc" = "deny"
+"/**/.git-credentials" = "deny"
+"/**/.kube/config" = "deny"
+"/**/*kubeconfig" = "deny"
+"/**/.config/gh/hosts.yml" = "deny"
+"/**/.erlang.cookie" = "deny"
+"/**/.docker/config.json" = "deny"
+# .NET secrets
+"/**/*secrets.json" = "deny"
+"/**/appsettings*.Secrets.json" = "deny"
