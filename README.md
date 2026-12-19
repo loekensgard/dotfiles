@@ -6,13 +6,13 @@ Personal Claude Code configuration.
 
 | Path | Installs to | Role |
 | --- | --- | --- |
-| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for every project. The short core: the dispatched-worker rule, secret guardrails, communication and writing rules, token use, and the pointers to the docs. Personal. |
+| `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Global instructions for every project. A router, ordered by the cost of a miss: the dispatched-worker rule and secret guardrails, then communication and writing rules (token use included), then pointers to the docs. Skills carry their own triggers in their descriptions, so `CLAUDE.md` points only to docs. Personal. |
 | `claude/CLAUDE.md` | `~/.config/opencode/AGENTS.md` | Same instructions for OpenCode, which reads `AGENTS.md` first. |
 | `claude/statusline.sh` | `~/.claude/statusline.sh` | The Claude Code status line. Referenced by `settings.json`. |
 | `claude/output-styles/*.md` | `~/.claude/output-styles/` | Output styles for Claude Code. Switch with `/output-style`. `asd-ste100.md` holds the detail rules for writing. The short writing rules that must hold with the style off live in `claude/CLAUDE.md`. |
-| `claude/rules/*.md` | `~/.claude/rules/` | Rules for most sessions. Claude Code loads `engineering.md` every session, because most sessions are code work. It holds the engineering rules, including the rules for failing tests and lint errors. `dotnet.md` has `paths:` frontmatter and loads only when Claude Code works with a file that matches a glob. Claude Code loads `secret-map.local.md` every session; it is gitignored, names the accounts, vaults, and items, and holds no secret values. OpenCode reads the files through `instructions` (see below). |
+| `claude/rules/*.md` | `~/.claude/rules/` | Rules for most sessions. Claude Code loads `engineering.md` every session, because most sessions are code work. It holds the engineering rules, grouped as design, tests, and failures (failing tests and lint errors). `dotnet.md` has `paths:` frontmatter and loads only when Claude Code works with a file that matches a glob. Claude Code loads `secret-map.local.md` every session; it is gitignored, names the accounts, vaults, and items, and holds no secret values. OpenCode reads the files through `instructions` (see below). |
 | `claude/docs/*.md` | `~/.claude/docs/` | Reference docs: the review format, the secret procedures, and the Logfire query rules. They do not load every session. An agent reads a doc only when `CLAUDE.md` points it there. |
-| `claude/skills/*` | `~/.claude/skills/` | Personal skills. The name and description load in every session; the body loads on demand. `commits` holds the commit procedure. `delegation` holds the delegation policy for Orca workers. |
+| `claude/skills/*` | `~/.claude/skills/` | Personal skills. The name and description load in every session; the body loads on demand. `commits` holds the commit procedure. `delegation` holds the delegation policy for Orca workers; its `briefs-and-results.md` sibling file holds the brief rules and the result format, and loads only when the skill points to it. |
 | `tests/install_test.sh` | not installed | Tests for `install.sh`. Run it after a change to the installer. |
 
 ## Prerequisites

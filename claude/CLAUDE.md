@@ -18,18 +18,12 @@
 - In reports to me, cut grammar to save words.
 - Put technical accuracy before agreement. Tell me when I do something wrong, and disagree when you have a reason.
 - Use a plain dash "-" instead of an em dash (U+2014).
+- Keep token use low. Filter large command output in the shell (`--jq`, `jq`, `head`). Fetch file contents from `raw.githubusercontent.com`, because a rendered GitHub page is mostly navigation.
 
-## Token use
+## Read on demand
 
-- Filter large command output in the shell (`--jq`, `jq`, `head`).
-- Fetch file contents from `raw.githubusercontent.com`. A rendered GitHub page is mostly navigation.
-
-## Pointers
-
-- Delegation: load the `delegation` skill before a code change, a code review, broad research, or work that splits into independent parts.
-- Commits: load the `commits` skill before work that ends in a commit.
-- Logfire: read `~/.claude/docs/logfire.md` before you query telemetry (logs, traces, exceptions). It holds the query rules.
-- Reviews: read `~/.claude/docs/reviews.md` when I ask for a code review, options, or a suggestion. It holds the options format.
+- Logfire telemetry (logs, traces, exceptions): read `~/.claude/docs/logfire.md` before the first query. It holds the query rules.
+- Code review, options, suggestions: read `~/.claude/docs/reviews.md` when I ask for one. It holds the options format.
 
 <!-- CODEGRAPH_START -->
 ## CodeGraph
