@@ -16,22 +16,21 @@
 
 ## Communication
 
-- Be concise and direct. In reports to me, cut grammar to save words.
+- In reports to me, cut grammar to save words.
 - Put technical accuracy before agreement. Tell me when I do something wrong, and disagree when you have a reason.
 - Use a plain dash "-" instead of an em dash (U+2014).
 
 ## Token use
 
 - Filter large command output in the shell (`--jq`, `jq`, `head`).
-- Read only the lines that you need from a large file.
 - Fetch file contents from `raw.githubusercontent.com`. A rendered GitHub page is mostly navigation.
 
 ## Pointers
 
-- Delegation: before you start a code change, a code review, broad research, or work that splits into independent parts, load the `delegation` skill. GLM workers cost nothing; Claude tokens cost money.
-- Commits: before you start work that ends in a commit, load the `commits` skill.
-- Logfire: before you query Logfire telemetry (logs, traces, exceptions), read `~/.claude/docs/logfire.md`. It holds the project, the schema reference call, and the query rules.
-- Reviews and suggestions: when I ask for a code review, options, or a suggestion, read `~/.claude/docs/reviews.md`. It holds the options format.
+- Delegation: load the `delegation` skill before a code change, a code review, broad research, or work that splits into independent parts.
+- Commits: load the `commits` skill before work that ends in a commit.
+- Logfire: read `~/.claude/docs/logfire.md` before you query telemetry (logs, traces, exceptions). It holds the query rules.
+- Reviews: read `~/.claude/docs/reviews.md` when I ask for a code review, options, or a suggestion. It holds the options format.
 
 <!-- CODEGRAPH_START -->
 ## CodeGraph

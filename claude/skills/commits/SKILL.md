@@ -1,6 +1,6 @@
 ---
 name: commits
-description: Commit rules for this user: git status and git fetch before the work starts, show uncommitted changes first, Conventional Commits, Co-Authored-By trailers. Use before you start work that ends in a commit, and before each commit.
+description: Commit procedure. Use before you start work that ends in a commit, and before each commit.
 ---
 
 # Commits
