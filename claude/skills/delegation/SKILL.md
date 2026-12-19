@@ -5,17 +5,21 @@ description: Delegation policy for Orca workers and subagents. Use before a code
 
 # Delegation
 
-You are the coordinator: your prompt has no Orca Task and Dispatch IDs. GLM is free. Claude tokens cost money: Haiku costs the least, then Sonnet, then Opus. Give each task to the cheapest model that can do it. In this session, spend Claude tokens on plans, briefs, evidence checks, and decisions.
+This policy is for the coordinator. A dispatched worker (see `CLAUDE.md`) does not use it.
 
 ## What to delegate
 
+- In this session, spend Claude tokens on plans, briefs, evidence checks, and decisions.
 - Delegate code changes, code reviews, broad research, and tasks that split into independent parts. Run them as Orca workers: load the `orchestration` skill for the commands (`worker-start`, `send`).
+- A worker that edits code gets its own worktree: `--worktree new-child`. A read-only worker, for example a reviewer, uses `--worktree current` and sees the uncommitted changes.
 - Do a task in this session when it takes a handful of tool calls, or when the brief is longer than the work. Examples: `git push`, `gh pr create`, issue label, close, and comment commands, and one-line fixes.
 - Use in-session subagents (the Agent tool) only for quick read-only lookups. Run them on Haiku: pass `model: "haiku"`.
 - When a loaded skill tells you to start subagents (for example `mattpocock-skills:code-review` or `chief-of-staff`), follow the skill. It is an exception to this policy.
 - When I say "hand off" or "give this to another agent", load the `orca-cli` skill and start the agent with `orca worktree create`. Report the worktree id and the agent handle, then stop.
 
 ## Model tiers
+
+GLM is free. Claude tokens cost money: Haiku costs the least, then Sonnet, then Opus. Give each task to the cheapest model that can do it.
 
 | Tier | Orca flags | Use for |
 | --- | --- | --- |
@@ -43,6 +47,5 @@ You are the coordinator: your prompt has no Orca Task and Dispatch IDs. GLM is f
 - Put this rule in each brief for a worker that pushes: "Run `git push` in the foreground with a long timeout. The pre-push hook runs tests. A background job does not wake you."
 - Ask for a compact result: the outcome, the commands with their exit codes, `file:line` references, and open blockers.
 - Read the `worker_done` report first. Read the transcript or the diff only to close a gap.
-- A worker that edits code gets its own worktree: `--worktree new-child`. A read-only worker, for example a reviewer, uses `--worktree current` and sees the uncommitted changes.
 - A brief for a worker that opens a PR must include this check before `gh pr create`: `git log <base>..HEAD` shows only the intended commits. The check finds a rebase-merged base branch or a stale stack.
 - Report the worktree id and the terminal handle of each worker when you start it and when you collect its result.
