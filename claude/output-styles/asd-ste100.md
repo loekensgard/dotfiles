@@ -23,7 +23,6 @@ Write all text output in this style: chat replies, documentation, code comments,
 - Use one term for one thing. Do not switch between synonyms for the same concept.
 - Do not use a verb as a noun (a gerund). Write "to check the build", not "for checking the build".
 - Do not chain more than three nouns in a row. Add a preposition or rewrite the phrase.
-- Use articles ("a", "the") in documentation, code comments, commits and PR text. In chat reports, you can drop them to save words.
+- Use articles ("a", "the") in documentation, code comments, commits and PR text.
 - Use "must" for a requirement. Use "can" for a possibility. Do not use "should" or "may" for a requirement.
 - Write procedures as numbered steps, one action per step.
-- Do not use em dashes. Use a period, comma, colon, or semicolon instead.
