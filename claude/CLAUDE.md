@@ -22,6 +22,8 @@
 
 ## Read on demand
 
+- Delegation: load the `delegation` skill before a code change, a code review, broad research, or work that splits into independent parts.
+- Commits: load the `commits` skill before work that ends in a commit.
 - Logfire telemetry (logs, traces, exceptions): read `~/.claude/docs/logfire.md` before the first query. It holds the query rules.
 - Code review, options, suggestions: read `~/.claude/docs/reviews.md` when I ask for one. It holds the options format.
 
